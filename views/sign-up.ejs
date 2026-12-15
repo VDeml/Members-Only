@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Up</title>
+</head>
+<body>
+  <h1>Create a new account</h1>
+  <form action="/sign-up" method="POST">
+    <label for="firstName">First name: </label>
+    <input id="firstName" name="firstName" placeholder="Chandler" type="text" required/>
+    <label for="lastName">Last name: </label>
+    <input id="lastName" name="lastName" placeholder="Bing" type="text" required/>
+    <label for="email">E-mail: </label>
+    <input id="email" name="email" placeholder="chandler@bing.com" type="email" required/>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" required/>
+    <button type="submit">Sign up</button>
+  </form>
+</body>
+</html>
