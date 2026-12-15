@@ -5,6 +5,7 @@ const session = require("express-session");
 const passport = require("passport");
 const LocalStrategy = require('passport-local').Strategy;
 const indexRouter = require("./routes/indexRouter");
+const signUpRouter = require("./routes/signUpRouter");
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL
@@ -19,7 +20,7 @@ app.use(passport.session());
 app.use(express.urlencoded({ extended: false }));
 
 app.use("/", indexRouter);
-app.get("/sign-up", (req, res) => res.render("sign-up"))
+app.use("/sign-up", signUpRouter)
 
 app.listen(3000, (error) => {
   if (error) {
