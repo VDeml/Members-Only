@@ -16,8 +16,22 @@ async function searchUserById(id) {
     return await pool.query("SELECT * FROM users WHERE id = $1", [id])
 }
 
+async function getAllMessages() {
+    const { rows } = await pool.query(`
+        SELECT * FROM messages`)
+    return rows;
+}
+
+async function authenticateUser(id) {
+    const userId = String(id)
+    return await pool.query(`UPDATE users SET membership_status = TRUE 
+        WHERE users.id = $1`, [id])
+}
+
 module.exports = {
     insertUser,
     searchUserByEmail,
     searchUserById,
+    getAllMessages,
+    authenticateUser,
 }

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Authenticate</title>
+</head>
+<body>
+  <header>
+    <nav><%- include("./partials/navBar", {links: links}) %></nav>
+  </header>
+  <main>
+     <% if(currentUser) { %>
+      <!-- YES user, NOT validated-->
+      <% if(!currentUser.membership_status) {%>
+        <h1>Become a validated member</h1>
+        <form action="/authenticate" method="POST">
+          <label for="secretPassword">Secret password: </label>
+          <input id="secretPassword" name="secretPassword" type="secretPassword" required/>
+          <button type="submit">AUTHENTICATE</button>
+        </form>
+      <% }%>
+      <!-- YES user, YES validated -->
+      <% if(currentUser.membership_status) { %>
+        <h2>You are already a member with full access...</h2>
+      <% } %> 
+    <!-- NOT logged in -->
+    <% } if(!currentUser){ %>
+    <h1>Log in First!</h1>
+    <% } %>
+  </main>
+</body>
+</html>

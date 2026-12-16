@@ -5,11 +5,31 @@
   <title>Home</title>
 </head>
 <body>
- <h1>Hello to my members-only project!</h1>
- <% if(currentUser) { %>
-   <h1>WELCOME BACK <%= currentUser.name %></h1>
-   <a href="/log-out">LOG OUT</a>
- <% } %>
+  <header>
+    <nav><%- include("./partials/navBar", {links: links}) %></nav>
+  </header>
+
+  <main>
+    <h1>Hello to my members-only project!</h1>
+    <% if(currentUser) { %>
+      <h1>WELCOME BACK <%= currentUser.name %></h1>
+      <h2>Current user's membership status: <%= currentUser.membership_status %></h2>
+      <a href="/log-out">LOG OUT</a>
+    <% } else { %>
+      <h3>Log-in, to view messages in detail!</h3>
+    <% } %>
+
+    <% if(messages) { %> 
+      <ul class="messages">
+      <% messages.forEach((message) => { %>
+        <li class="message">
+          <h3><%= message.title %></h3>
+          <p><%= message.message %></p>
+        </li>
+      <% }) %>
+      </ul>
+    <% } %>
+  </main>
 
 
 </body>

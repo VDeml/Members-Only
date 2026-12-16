@@ -9,6 +9,7 @@ const indexRouter = require("./routes/indexRouter");
 const signUpRouter = require("./routes/signUpRouter");
 const logInRouter = require("./routes/logInRouter");
 const logOutRouter = require("./routes/logOutRouter");
+const authenticateRouter = require("./routes/authenticateRouter");
 
 const app = express();
 
@@ -25,12 +26,19 @@ app.use((req, res, next) => {
   res.locals.currentUser = req.user;
   next();
 });
-
+//global variables for ejs
+app.locals.links = [
+    { href: "/", text: "Home" },
+    { href: "/log-in", text: "Log-in" },
+    { href: "/sign-up", text: "Create a new accout" },
+    { href: "/authenticate", text: "Become a member" }
+];
 // Routes
 app.use("/", indexRouter);
 app.use("/sign-up", signUpRouter)
 app.use("/log-in", logInRouter)
 app.use("/log-out", logOutRouter)
+app.use("/authenticate", authenticateRouter)
 
 
 
