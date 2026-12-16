@@ -7,4 +7,4 @@ const signUpRouter = Router()
 signUpRouter.get("/", signUpRouterGet)
 signUpRouter.post("/", signUpRouterPost)
 
-module.exports = signUpRouter
+module.exports = signUpRouter;
