@@ -1,13 +1,16 @@
-function logInRouterGet(req, res) {
+const logInRouterGet = [
+  // (req, res, next) => {
+  //   console.log(req.session.messages)
+  //   next();
+  // },
+  (req, res) => {
     res.render("log-in", {
-    // passing in empty string and empty errors array,
-    // dont want to render any values on the first load
-    // same approach to the sign-up formn
     email: "",
-    errors: [],
-  })
-};
+    errors: req.session.messages,
 
+  })
+}
+];
 
 
 module.exports = { logInRouterGet };

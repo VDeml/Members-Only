@@ -9,8 +9,8 @@ logInRouter.get("/", logInRouterGet)
 logInRouter.post("/", 
     passport.authenticate("local", {
         successRedirect: "/",
-        failureRedirect: "/",
+        failureRedirect: "/log-in",
         failureMessage: true,
-  }))
+}))
 
 module.exports = logInRouter;

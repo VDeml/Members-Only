@@ -18,15 +18,24 @@ async function searchUserById(id) {
 
 async function getAllMessages() {
     const { rows } = await pool.query(`
-        SELECT * FROM messages`)
+        SELECT messages.title, messages.message, messages.added, users.name, users.email FROM messages
+         JOIN users ON messages.user_id = users.id `)
     return rows;
 }
 
+async function insertNewMessage(messageTitle, messageText, userId) {
+    await pool.query(`
+        INSERT INTO messages (title, message, user_id)
+        VALUES ($1, $2, $3)
+        `, [messageTitle, messageText, userId])
+};
+
 async function authenticateUser(id) {
-    const userId = String(id)
     return await pool.query(`UPDATE users SET membership_status = TRUE 
         WHERE users.id = $1`, [id])
 }
+
+
 
 module.exports = {
     insertUser,
@@ -34,4 +43,5 @@ module.exports = {
     searchUserById,
     getAllMessages,
     authenticateUser,
+    insertNewMessage,
 }

@@ -9,14 +9,24 @@
     <nav><%- include("./partials/navBar", {links: links}) %></nav>
   </header>
   <main>
-    <h1>Log in!</h1>
-    <form action="/log-in" method="POST">
-      <label for="email">E-mail: </label>
-      <input id="email" name="email" placeholder="chandler@bing.com" type="email" value="<%= email %>" required/>
-      <label for="password">Password: </label>
-      <input id="password" name="password" type="password" required/>
-      <button type="submit">Log in</button>
-    </form>
+    <% if(currentUser) { %>
+      <h1>Already logged in!</h1>
+      <a href="/log-out">LOG OUT</a>
+    <% } %>
+    <% if(!currentUser) { %>
+      <h1>Log in!</h1>
+      <% if(errors) { %>
+        <h2 class="error"><%= errors[errors.length - 1] %></h2>
+      <% } %>
+      <form action="/log-in" method="POST">
+        <label for="email">E-mail: </label>
+        <input id="email" name="email" placeholder="chandler@bing.com" type="email" value="<%= email %>" required/>
+        <label for="password">Password: </label>
+        <input id="password" name="password" type="password" required/>
+        <button type="submit">Log in</button>
+      </form>
+    <% } %>
+    
   </main>
 </body>
 </html>

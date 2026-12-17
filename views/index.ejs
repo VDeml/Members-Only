@@ -15,6 +15,7 @@
       <h1>WELCOME BACK <%= currentUser.name %></h1>
       <h2>Current user's membership status: <%= currentUser.membership_status %></h2>
       <a href="/log-out">LOG OUT</a>
+
     <% } else { %>
       <h3>Log-in, to view messages in detail!</h3>
     <% } %>
@@ -25,9 +26,26 @@
         <li class="message">
           <h3><%= message.title %></h3>
           <p><%= message.message %></p>
+          <% if(currentUser && currentUser.membership_status) { %>
+            <p><%= message.added %></p>
+            <p><%= message.name %></p>
+
+          <% } %>
         </li>
       <% }) %>
       </ul>
+    <% } %>
+
+    <% if(currentUser) { %>
+      <h2>Write a new message!</h2>
+      <form method="post" action="/new-message">
+        <label for="newMessageTitle">Message title: </label>
+        <input name="newMessageTitle" id="newMessageTitle" placeholder="Title">
+        <label for="newMessageText">Message text: </label>
+        <input name="newMessageText" id="newMessageText" placeholder="Some message">
+        <button>Submit</button>
+      </form>
+      
     <% } %>
   </main>
 
