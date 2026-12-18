@@ -1,5 +1,5 @@
 // load query for messages
-const { getAllMessages, insertNewMessage } = require("../db/queries")
+const { getAllMessages, insertNewMessage, deleteMessage } = require("../db/queries")
 
 async function indexRouterGet(req, res) {
     const messages = await getAllMessages();
@@ -13,4 +13,10 @@ async function indexRouterNewMessagePost(req, res) {
     res.redirect("/")
 }
 
-module.exports = { indexRouterGet, indexRouterNewMessagePost }
+async function indexRouterDeleteMessagePost(req, res) {
+    console.log(req.params.id)
+    await deleteMessage(req.params.id);
+    res.redirect("/")
+}
+
+module.exports = { indexRouterGet, indexRouterNewMessagePost, indexRouterDeleteMessagePost }

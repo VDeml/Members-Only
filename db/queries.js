@@ -18,7 +18,7 @@ async function searchUserById(id) {
 
 async function getAllMessages() {
     const { rows } = await pool.query(`
-        SELECT messages.title, messages.message, messages.added, users.name, users.email FROM messages
+        SELECT messages.title, messages.message, messages.added, messages.id, users.name, users.email FROM messages
          JOIN users ON messages.user_id = users.id `)
     return rows;
 }
@@ -30,10 +30,21 @@ async function insertNewMessage(messageTitle, messageText, userId) {
         `, [messageTitle, messageText, userId])
 };
 
+async function deleteMessage(messageId) {
+    await pool.query(`
+        DELETE FROM messages WHERE id = $1
+        `, [messageId])
+}
+
 async function authenticateUser(id) {
     return await pool.query(`UPDATE users SET membership_status = TRUE 
         WHERE users.id = $1`, [id])
 }
+
+async function promoteToAdmin(id) {
+    return await pool.query(`UPDATE users SET admin_status = TRUE 
+        WHERE users.id = $1`, [id])
+};
 
 
 
@@ -44,4 +55,6 @@ module.exports = {
     getAllMessages,
     authenticateUser,
     insertNewMessage,
+    promoteToAdmin,
+    deleteMessage,
 }

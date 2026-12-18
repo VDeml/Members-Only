@@ -29,7 +29,12 @@
           <% if(currentUser && currentUser.membership_status) { %>
             <p><%= message.added %></p>
             <p><%= message.name %></p>
-
+            <% if(currentUser && currentUser.admin_status) { %>
+              <form action="/delete/<%= message.id %>" method="post">
+                <button>DELETE this message</button>
+              </form>
+              
+            <% } %>
           <% } %>
         </li>
       <% }) %>

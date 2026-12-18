@@ -13,4 +13,13 @@ const authenticateRouterPost = async(req, res) => {
     res.redirect("/")
 };
 
-module.exports = { authenticateRouterGet, authenticateRouterPost }
+const authenticateRouterAdminPost = async(req, res) => {
+    const userInput = req.body.adminSecretPassword;
+    if(userInput === process.env.ADMIN_SECRET_PASSWORD) {
+        console.log(userInput)
+        await promoteToAdmin(req.user.id)
+    }
+    res.redirect("/")
+}
+
+module.exports = { authenticateRouterGet, authenticateRouterPost, authenticateRouterAdminPost }

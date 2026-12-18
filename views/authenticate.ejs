@@ -21,12 +21,20 @@
       <% }%>
       <!-- YES user, YES validated -->
       <% if(currentUser.membership_status) { %>
-        <h2>You are already a member with full access...</h2>
+        <h2>You are already a member</h2>
       <% } %> 
     <!-- NOT logged in -->
     <% } if(!currentUser){ %>
     <h1>Log in First!</h1>
     <% } %>
+
+    <!-- ADMIN authentication -->
+     <h1>Become a site admin member</h1>
+        <form action="/authenticate/admin" method="POST">
+          <label for="adminSecretPassword">Admin secret password: </label>
+          <input id="adminSecretPassword" name="adminSecretPassword" type="adminSecretPassword" required/>
+          <button type="submit">AUTHENTICATE</button>
+        </form>
   </main>
 </body>
 </html>
